@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@1,700&family=Montserrat:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="site-new.css">
+	<link rel="stylesheet" href="site-new.css?v=6">
 
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTYRJQTJ4G"></script>
@@ -91,6 +91,8 @@
 			height: 100%;
 			object-fit: cover;
 		}
+		/* Soft drop shadow for tiles whose image is light at the edges */
+		.tile-img.edge { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
 		.tile:hover .tile-img,
 		.tile:focus-visible .tile-img {
 			transform: scale(1.04);
@@ -198,21 +200,21 @@
 			<span class="tile-sub">Animation for math and science explainers</span>
 		</a>
 
-		<a class="tile" href="work/ontra-branding.html">
-			<div class="tile-img"><img src="portfolioPics/frontPage/static/ontraAnimation.gif" data-hover alt=""></div>
-			<span class="tile-title">Ontra Mobility Branding</span>
+		<a class="tile" href="work/rabbit-hole.html">
+			<div class="tile-img"><img src="portfolioPics/frontPage/wabbit.webp" alt=""></div>
+			<span class="tile-title">Rabbit Hole</span>
+			<span class="tile-sub">Placeholder description</span>
+		</a>
+
+		<a class="tile" href="work/ontra-mobility.html">
+			<div class="tile-img edge"><img src="portfolioPics/frontPage/static/ontraAnimation.gif" data-hover alt=""></div>
+			<span class="tile-title">Ontra Mobility</span>
 			<span class="tile-sub">Placeholder description</span>
 		</a>
 
 		<a class="tile" href="work/ontra-launch-video.html">
-			<div class="tile-img"><img src="portfolioPics/frontPage/ontraPlatformLaunch.webp" alt=""></div>
+			<div class="tile-img edge"><img src="portfolioPics/frontPage/ontraPlanning.webp" data-hover="portfolioPics/frontPage/animated/ontraPlanning.gif" alt=""></div>
 			<span class="tile-title">Ontra Mobility Launch Video</span>
-			<span class="tile-sub">Placeholder description</span>
-		</a>
-
-		<a class="tile" href="work/ontra-site-animations.html">
-			<div class="tile-img"><img src="portfolioPics/Ontra/ontraMap.webp" alt=""></div>
-			<span class="tile-title">Ontra Mobility Site Animations</span>
 			<span class="tile-sub">Placeholder description</span>
 		</a>
 
@@ -222,11 +224,13 @@
 			<span class="tile-sub">Composite animations around NYC</span>
 		</a>
 
-		<a class="tile" href="work/personal-work.html">
+		<!-- HIDDEN until Q.E.D is out
+		<a class="tile" href="work/paper-animation.html">
 			<div class="tile-img"><img src="portfolioPics/frontPage/static/amarludeTest.gif" data-hover alt=""></div>
-			<span class="tile-title">Personal Work</span>
+			<span class="tile-title">Paper Animation</span>
 			<span class="tile-sub">Placeholder description</span>
 		</a>
+		-->
 
 		<a class="tile" href="work/ajc-social.html">
 			<div class="tile-img"><img src="portfolioPics/frontPage/static/gasPriceGif.gif" data-hover alt=""></div>
@@ -235,7 +239,7 @@
 		</a>
 
 		<a class="tile" href="work/3484-promo-videos.html">
-			<div class="tile-img"><img src="portfolioPics/frontPage/static/climateCover.gif" data-hover alt=""></div>
+			<div class="tile-img edge"><img src="portfolioPics/frontPage/static/climateCover.gif" data-hover alt=""></div>
 			<span class="tile-title">3484 Promotional Videos</span>
 			<span class="tile-sub">Animated launch videos for student magazine</span>
 		</a>
@@ -246,23 +250,6 @@
 	<section id="about" class="old-about">
 		<h2>About</h2>
 		<div class="old-about-body">
-			<div class="old-logos">
-				<a class="old-logo" href="https://ontramobility.com" target="_blank" rel="noopener">
-					<img src="home/ontraMobilityLogo.webp" alt="Ontra Mobility">
-					<span>
-						<span class="old-logo-name">Ontra Mobility</span>
-						<span class="old-logo-role">Founding designer</span>
-					</span>
-				</a>
-				<a class="old-logo" href="https://www.youtube.com/@WelchLabs" target="_blank" rel="noopener">
-					<img src="home/welchLabsLogo.webp" alt="Welch Labs">
-					<span>
-						<span class="old-logo-name">Welch Labs</span>
-						<span class="old-logo-role">Animation and design</span>
-					</span>
-				</a>
-			</div>
-
 			I’m Sam! I’m a designer and animator specializing in communicating complex topics simply and visually. <br><br>
 
 			I’m the founding designer at Ontra Mobility, where I handle our branding, UX, and public-facing media. <br><br>
@@ -291,7 +278,7 @@
 		var img = tile.querySelector('img[data-hover]');
 		if (!img) return;
 		var staticSrc = img.getAttribute('src');
-		var animatedSrc = staticSrc.replace('/static/', '/animated/');
+		var animatedSrc = img.getAttribute('data-hover') || staticSrc.replace('/static/', '/animated/');
 		tile.addEventListener('mouseenter', function () { img.src = animatedSrc; });
 		tile.addEventListener('mouseleave', function () { img.src = staticSrc; });
 	});

@@ -255,6 +255,13 @@ footer {
 	color: #333;
 }
 .entry p a { border-bottom: 1px solid currentColor; }
+.entry .highlight { margin-top: 40px; }
+.entry h3 {
+	margin: 0 0 6px;
+	font-size: 18px;
+	line-height: 1.25;
+	font-weight: 700;
+}
 .group-label {
 	margin: 24px 0 0;
 	padding-top: 24px;
@@ -305,6 +312,23 @@ footer {
 	line-height: 1.3;
 }
 .short-title:hover { color: var(--muted); }
+
+
+
+/* Smaller media block (City Animations clips) */
+.entry.no-rule { border-top: 0; padding: 20px 0; }
+.year { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.clip-stack { display: flex; flex-direction: column; gap: 40px; }
+.clip-stack .entry-media { margin-top: 0; }
+/* Phones: vertical clips stack one per row */
+@media (max-width: 540px) {
+	.clip-stack { gap: 32px; }
+	.clip-stack .entry-media.shorts.compact { grid-template-columns: 1fr; gap: 28px; }
+	.clip-stack .entry-media.shorts.compact .short { width: 70%; }
+}
+.entry-media.compact { max-width: 640px; }
+.entry-media.compact > .short-title { margin-top: -6px; }
+.entry-media.shorts.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .placeholder {
 	border: 1px dashed #ccc;
