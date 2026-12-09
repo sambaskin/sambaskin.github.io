@@ -256,6 +256,16 @@ footer {
 }
 .entry p a { border-bottom: 1px solid currentColor; }
 .entry .highlight { margin-top: 40px; }
+/* Video with its caption underneath: tight caption, wide gap to the next video */
+.entry .highlight.captioned { margin-top: 64px; }
+.entry .entry-meta + .highlight.captioned,
+.entry h2 + .highlight.captioned { margin-top: 24px; }
+.highlight.captioned .entry-media { margin-top: 0; max-width: 960px; } /* matches the 3-across Shorts row */
+.highlight.captioned .entry-media + p { margin: 10px 0 0; }
+.highlight.captioned .entry-media + .short-title { margin-top: 10px; }
+.highlight.captioned .short-title + p { margin: 4px 0 0; }
+.highlight.captioned + .entry-media,
+.highlight.captioned + .highlight.captioned { margin-top: 56px; }
 .entry h3 {
 	margin: 0 0 6px;
 	font-size: 18px;
@@ -317,6 +327,7 @@ footer {
 
 /* Smaller media block (City Animations clips) */
 .entry.no-rule { border-top: 0; padding: 20px 0; }
+.page-header .page-dates { margin: -4px 0 16px; font-size: 15px; color: var(--muted); }
 .year { font-weight: 400; color: var(--muted); white-space: nowrap; }
 .clip-stack { display: flex; flex-direction: column; gap: 40px; }
 .clip-stack .entry-media { margin-top: 0; }
@@ -329,6 +340,12 @@ footer {
 .entry-media.compact { max-width: 640px; }
 .entry-media.compact > .short-title { margin-top: -6px; }
 .entry-media.shorts.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Silent looping clips (GIF-style video) */
+.entry-media.loops { max-width: 960px; }
+.entry-media.loops.tall { max-width: 360px; }
+.entry-media.logo-anim { max-width: 420px; }
+.entry-media.loops video { background: #f4f4f4; }
 
 .placeholder {
 	border: 1px dashed #ccc;
