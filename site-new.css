@@ -292,6 +292,7 @@ footer {
 	border-radius: var(--radius);
 }
 .entry-media .portrait { max-width: 520px; }
+.entry-media .wide { max-width: 760px; } /* landscape images: keeps them closer in size to the portrait ones */
 
 .video {
 	position: relative;
