@@ -5,7 +5,7 @@ var WORK_PAGES = [
 	{ file: 'welch-labs.html',          title: 'Welch Labs' },
 	{ file: 'rabbit-hole.html',         title: 'Rabbit Hole' },
 	{ file: 'ontra-mobility.html',      title: 'Ontra Mobility' },
-	{ file: 'ontra-launch-video.html',  title: 'Ontra Mobility Launch Video' },
+	{ file: 'ontra-launch-video.html',  title: 'Ontra Mobility Launch Video', hidden: true }, // on the Ontra page for now
 	{ file: 'city-animations.html',     title: 'City Animations' },
 	{ file: 'paper-animation.html',     title: 'Paper Animation', hidden: true }, // until Q.E.D is out
 	{ file: 'ajc-social.html',          title: 'AJC Social Media Animations' },
