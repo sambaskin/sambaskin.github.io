@@ -8,7 +8,7 @@ var WORK_PAGES = [
 	{ file: 'ontra-launch-video.html',  title: 'Ontra Mobility Launch Video', hidden: true }, // on the Ontra page for now
 	{ file: 'city-animations.html',     title: 'City Animations' },
 	{ file: 'paper-animation.html',     title: 'Paper Animation', hidden: true }, // until Q.E.D is out
-	{ file: 'ajc-social.html',          title: 'AJC Social Media Animations' },
+	{ file: 'ajc-social.html',          title: 'The Atlanta Journal-Constitution' },
 	{ file: '3484-promo-videos.html',   title: '3484 Promotional Videos' }
 ];
 
