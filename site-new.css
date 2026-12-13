@@ -255,7 +255,7 @@ footer {
 	color: #333;
 }
 .entry p a { border-bottom: 1px solid currentColor; }
-.entry .highlight { margin-top: 40px; }
+.entry .highlight { margin-top: 80px; } /* clear break between clip sections (Rabbit Hole) */
 /* Video with its caption underneath: tight caption, wide gap to the next video */
 .entry .highlight.captioned { margin-top: 64px; }
 .entry .entry-meta + .highlight.captioned,
