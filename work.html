@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@1,700&family=Montserrat:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="site-new.css?v=19">
+	<link rel="stylesheet" href="site-new.css?v=20">
 
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTYRJQTJ4G"></script>
@@ -23,49 +23,12 @@
 
 	<style>
 		/* Home page: original-style header + square tile grid */
-		@font-face { font-family: 'POIOrbiter'; src: url('Orbiter/POIOrbiter-Black.otf') format('opentype'); font-weight: 900; }
-		@font-face { font-family: 'POIOrbiter'; src: url('Orbiter/POIOrbiter-Bold.otf') format('opentype'); font-weight: 700; }
-		@font-face { font-family: 'POIOrbiter'; src: url('Orbiter/POIOrbiter-Medium.otf') format('opentype'); font-weight: 500; }
-		@font-face { font-family: 'POIOrbiter'; src: url('Orbiter/POIOrbiter-Regular.otf') format('opentype'); font-weight: 400; }
-
 		.home {
 			max-width: 1400px;
 			margin: 0 auto;
 			padding: 0 5%;
 		}
 
-		.home-header {
-			display: flex;
-			align-items: flex-start; /* nav lines up with the top of the name, as on the original site */
-			justify-content: space-between;
-			gap: 24px;
-			padding: 28px 0 36px;
-		}
-		.home-header .name {
-			display: block;
-			font-family: 'POIOrbiter', sans-serif;
-			font-weight: 900;
-			font-size: clamp(34px, 5vw, 56px);
-			line-height: 1;
-			color: #373737;
-		}
-		.home-header .tagline {
-			display: block;
-			margin-top: 6px;
-			font-family: 'POIOrbiter', sans-serif;
-			font-weight: 400;
-			font-size: 16px;
-			color: #373737;
-		}
-		.home-nav { display: flex; gap: 22px; padding-top: 0.35em; }
-		.home-nav a {
-			font-family: 'POIOrbiter', sans-serif;
-			font-weight: 500;
-			font-size: 16px;
-			letter-spacing: 0.5px;
-			color: #373737;
-		}
-		.home-nav a:hover { opacity: 0.5; }
 
 		/* Square rounded tiles */
 		.tiles {
@@ -162,7 +125,6 @@
 			.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		}
 		@media (max-width: 700px) {
-			.home-header { flex-direction: column; align-items: flex-start; gap: 16px; }
 			.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 			.old-about-body { width: 100%; text-align: center; }
 		}
