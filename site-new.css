@@ -297,22 +297,6 @@ footer {
 }
 .entry p a { border-bottom: 1px solid currentColor; }
 .entry .highlight { margin-top: 80px; } /* clear break between clip sections (Rabbit Hole) */
-/* Text beside the clip: heading + description on the left, video(s) on the right */
-.entry .highlight.beside {
-	display: grid;
-	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-	grid-template-rows: auto 1fr;
-	column-gap: 40px;
-	align-items: start;
-	max-width: 960px;
-}
-.highlight.beside > h3,
-.highlight.beside > p { grid-column: 1; }
-.highlight.beside > .entry-media { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; max-width: none; }
-@media (max-width: 932px) {
-	.entry .highlight.beside { display: block; }
-	.highlight.beside > .entry-media { margin-top: 16px; }
-}
 /* Video with its caption underneath: tight caption, wide gap to the next video */
 .entry .highlight.captioned { margin-top: 64px; }
 .entry .entry-meta + .highlight.captioned,
