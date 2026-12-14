@@ -1,7 +1,7 @@
 /* Shared styles for the new portfolio layout (index-new.html + work/*.html) */
 
 :root {
-	--ink: #111;
+	--ink: #373737;
 	--muted: #999;
 	--soft: #6e6e6e;
 	--line: #ececec;
@@ -83,6 +83,42 @@ a { color: inherit; text-decoration: none; }
 .project-nav a.active { color: var(--ink); font-weight: 600; }
 
 main { padding: 48px 0 0; }
+
+/* Desktop: header across the top, then a sidebar column and a content column.
+   The sidebar's left edge is the name's left edge; its "Projects" label sits on
+   the same line as the page's eyebrow so both columns start together. */
+@media (min-width: 933px) {
+	.site:has(> .project-nav) {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		column-gap: clamp(40px, 5vw, 88px);
+		align-items: start;
+	}
+	.site > .home-header { grid-column: 1 / -1; }
+	.site > .project-nav {
+		position: sticky;
+		top: 0;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: 0;
+		padding: 48px 0 40px;          /* same top padding as main */
+		border-bottom: 0;
+		font-size: 13px;
+		line-height: 1.35;
+	}
+	.site > .project-nav::before {   /* matches .eyebrow so the two lines align */
+		content: "Projects";
+		line-height: calc(17px * 1.6); /* same line box as the eyebrow, so they share a centre line */
+		margin-bottom: 12px;
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.site > .project-nav a { padding: 5px 0; }
+	.site > .project-nav a.active { color: var(--ink); font-weight: 600; }
+}
 
 /* ---------- Masthead ---------- */
 .masthead {
@@ -257,7 +293,7 @@ footer {
 	max-width: 44em;
 	font-size: 15px;
 	line-height: 1.65;
-	color: #333;
+	color: #373737;
 }
 .entry p a { border-bottom: 1px solid currentColor; }
 .entry .highlight { margin-top: 80px; } /* clear break between clip sections (Rabbit Hole) */
@@ -433,7 +469,7 @@ body.modal-open { overflow: hidden; }
 .slide-media .pdf img { max-width: 420px; margin: 0 auto; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
 .slide-text { flex: 2; min-width: 0; }
 .slide-text h3 { margin: 0 0 16px; font-size: 26px; line-height: 1.15; }
-.slide-text p { margin: 0 0 1em; font-size: 15px; line-height: 1.6; color: #333; }
+.slide-text p { margin: 0 0 1em; font-size: 15px; line-height: 1.6; color: #373737; }
 .slide-text a { border-bottom: 1px solid currentColor; }
 
 /* ---------- Responsive ---------- */
