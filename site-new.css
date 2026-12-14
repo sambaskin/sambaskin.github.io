@@ -5,7 +5,7 @@
 	--muted: #999;
 	--soft: #6e6e6e;
 	--line: #ececec;
-	--bg: #fff;
+	--bg: #fcf8f5;
 	--radius: 6px;
 	--gutter: 5vw;
 }
@@ -384,7 +384,7 @@ footer {
 	position: fixed;
 	inset: 0;
 	z-index: 100;
-	background: rgba(255, 255, 255, 0.97);
+	background: rgba(252, 248, 245, 0.97);
 	overflow-y: auto;
 }
 .modal.open { display: block; }
