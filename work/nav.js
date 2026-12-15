@@ -1,6 +1,6 @@
 // Single source of truth for the work subpages.
-// Edit this list to add, rename, reorder or hide a page; every sidebar and
-// Previous/Next link updates automatically.
+// Edit this list to add, rename, reorder or hide a page; the WORK dropdown in
+// every header and the Previous/Next links update automatically.
 var WORK_PAGES = [
 	{ file: 'welch-labs.html',          title: 'Welch Labs' },
 	{ file: 'rabbit-hole.html',         title: 'Rabbit Hole' },
@@ -13,18 +13,20 @@ var WORK_PAGES = [
 ];
 
 (function () {
+	// Links are relative to this script's folder, so it works from / and /work/
+	var base = document.currentScript.src.replace(/[^\/]*$/, '');
 	var current = location.pathname.split('/').pop() || '';
 	var visible = WORK_PAGES.filter(function (p) { return !p.hidden || p.file === current; });
 
 	function link(p, attrs, html) {
 		var a = document.createElement('a');
-		a.href = p.file;
+		a.href = base + p.file;
 		for (var k in attrs) a.setAttribute(k, attrs[k]);
 		a.innerHTML = html;
 		return a;
 	}
 
-	// Sidebar list
+	// WORK dropdown list
 	document.querySelectorAll('[data-subnav]').forEach(function (nav) {
 		nav.innerHTML = '';
 		visible.forEach(function (p) {

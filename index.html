@@ -37,7 +37,7 @@
 				<span class="tagline">Designer and animator based in Brooklyn</span>
 			</a>
 			<nav class="home-nav">
-				<a href="work.html">WORK</a>
+				<div class="nav-work"><a href="work.html">WORK</a><div class="work-menu"><div data-subnav></div></div></div>
 				<a href="index.html">REEL</a>
 				<a href="work.html#contact">CONTACT</a>
 			</nav>
@@ -119,6 +119,7 @@
 
 		</footer>
 		
+<script src="work/nav.js?v=2"></script>
 </body>
 
 
@@ -370,6 +371,13 @@
 		color: #373737;
 	}
 	.home-nav a:hover { opacity: 0.5; }
+
+	.nav-work { position: relative; }
+	.work-menu { position: absolute; top: 100%; left: -16px; padding-top: 10px; z-index: 20; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, visibility 0.15s; }
+	.nav-work:hover .work-menu, .nav-work:focus-within .work-menu { visibility: visible; opacity: 1; }
+	.work-menu > div { display: flex; flex-direction: column; min-width: max-content; padding: 10px 16px; background: #fcfbfa; border: 1px solid #e4e2df; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+	.home-nav .work-menu a { padding: 5px 0; font-weight: 400; font-size: 14px; letter-spacing: 0; }
+	.home-nav .work-menu a.active { font-weight: 700; }
 	@media (max-width: 700px) {
 		.home-header { flex-direction: column; align-items: flex-start; gap: 16px; }
 	}
