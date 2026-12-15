@@ -9,7 +9,7 @@ var WORK_PAGES = [
 	{ file: 'city-animations.html',     title: 'Personal Work' },
 	{ file: 'paper-animation.html',     title: 'Paper Animation', hidden: true }, // until Q.E.D is out
 	{ file: 'ajc-social.html',          title: 'The Atlanta Journal-Constitution' },
-	{ file: '3484-promo-videos.html',   title: '3484 Promotional Videos' }
+	{ file: '3484-promo-videos.html',   title: '3484 Magazine' }
 ];
 
 (function () {
