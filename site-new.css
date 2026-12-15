@@ -77,7 +77,7 @@ a { color: inherit; text-decoration: none; }
 .home-nav .work-menu a { padding: 5px 0; font-weight: 400; font-size: 14px; letter-spacing: 0; }
 .home-nav .work-menu a.active { font-weight: 700; }
 
-main { padding: 48px 0 0; }
+main { max-width: 960px; margin: 0 auto; padding: 48px 0 0; } /* project pages: centred column, as wide as the widest media */
 
 /* ---------- Masthead ---------- */
 .masthead {
