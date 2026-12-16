@@ -225,7 +225,7 @@
 	<section id="contact" class="section">
 		<h2>Contact</h2>
 		<div class="contact-links">
-			<a href="mailto:samsonbaskin@gmail.com" aria-label="Email"><img src="email.png" alt="Email"></a>
+			<a href="#contact" data-mail aria-label="Email"><img src="email.png" alt="Email"></a>
 			<a href="https://www.linkedin.com/in/sam-baskin-06b59b53/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="linkedin.png" alt="LinkedIn"></a>
 			<a href="https://www.instagram.com/imsambaskin/" target="_blank" rel="noopener" aria-label="Instagram"><img src="instagram.png" alt="Instagram"></a>
 		</div>
@@ -248,5 +248,14 @@
 </script>
 
 <script src="work/nav.js?v=3"></script>
+<script>
+	// Email link: the address is only assembled on click, so it never appears in the page source
+	document.querySelectorAll('[data-mail]').forEach(function (a) {
+		a.addEventListener('click', function (e) {
+			e.preventDefault();
+			location.href = 'mailto:' + ['samsonbaskin', 'gmail.com'].join('@');
+		});
+	});
+</script>
 </body>
 </html>
