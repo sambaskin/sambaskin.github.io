@@ -198,15 +198,11 @@ main { max-width: 960px; margin: 0 auto; padding: 48px 0 0; } /* project pages: 
 .role-title { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 .role:hover .role-name { color: var(--soft); }
 
-.contact-links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 32px;
-	font-size: 22px;
-	font-weight: 700;
-}
-.contact-links a { border-bottom: 2px solid currentColor; }
-.contact-links a:hover { color: var(--muted); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.contact-links a { display: block; transition: opacity 0.15s ease; }
+.contact-links a:hover { opacity: 0.5; }
+/* Old site icons are light grey; darken them to roughly the #373737 text colour */
+.contact-links img { display: block; width: 40px; height: 40px; filter: brightness(0.26); }
 
 footer {
 	padding: 24px 0 48px;
@@ -448,6 +444,5 @@ body.modal-open { overflow: hidden; }
 	.masthead { font-size: 22px; }
 	.page-header h1 { font-size: 28px; }
 	.project-title { font-size: 16px; }
-	.contact-links { font-size: 18px; }
 	.entry-media.two { grid-template-columns: 1fr; }
 }
