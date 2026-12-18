@@ -227,6 +227,8 @@ footer {
 	line-height: 1.6;
 }
 .page-header a.inline { border-bottom: 1px solid currentColor; }
+.page-feature { margin: 0 0 48px; max-width: 960px; }
+.page-feature img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
 .entry {
 	border-top: 1px solid var(--line);
