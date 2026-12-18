@@ -227,6 +227,17 @@ footer {
 	line-height: 1.6;
 }
 .page-header a.inline { border-bottom: 1px solid currentColor; }
+/* Square GIF to the left of the header text */
+.page-header.with-gif { display: flex; align-items: center; gap: 36px; max-width: none; }
+.header-gif { flex: 0 0 47%; aspect-ratio: 1 / 1; border-radius: 15px; overflow: hidden; background: #f4f4f4; }
+.header-gif img,
+.header-gif video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.header-text { flex: 1; min-width: 0; }
+.header-text > :last-child { margin-bottom: 0; }
+@media (max-width: 700px) {
+	.page-header.with-gif { flex-direction: column; align-items: flex-start; gap: 20px; }
+	.header-gif { flex: none; width: 160px; }
+}
 .page-feature { margin: 0 0 48px; max-width: 960px; }
 .page-feature img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 

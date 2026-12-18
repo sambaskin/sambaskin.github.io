@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@1,700&family=Montserrat:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="site-new.css?v=32">
+	<link rel="stylesheet" href="site-new.css?v=35">
 
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTYRJQTJ4G"></script>
@@ -82,7 +82,7 @@
 		}
 
 		/* About — same as the original site */
-		.old-about { padding: 40px 0 5%; scroll-margin-top: 24px; }
+		.old-about { padding: 40px 0 0; scroll-margin-top: 24px; }
 		.old-about h2 {
 			margin: 10px 0;
 			font-family: 'POIOrbiter', sans-serif;
@@ -95,13 +95,15 @@
 		.old-about-body {
 			width: 50%;
 			margin: 0 auto;
-			padding: 1% 0 10%;
+			padding: 1% 0 0;
 			font-family: 'POIOrbiter', sans-serif;
 			font-weight: 400;
 			font-size: 22px;
 			line-height: 1.35;
 			color: #707070;
 		}
+		.home-contact { padding: 36px 0 64px; scroll-margin-top: 24px; }
+		.home-contact .contact-links { justify-content: center; }
 		.old-logos {
 			display: flex;
 			justify-content: center;
@@ -219,8 +221,7 @@
 	</section>
 
 	<!-- Contact -->
-	<section id="contact" class="section">
-		<h2>Contact</h2>
+	<section id="contact" class="home-contact" aria-label="Contact">
 		<div class="contact-links">
 			<a href="#contact" data-mail aria-label="Email"><img src="email.png" alt="Email"></a>
 			<a href="https://www.linkedin.com/in/sam-baskin-06b59b53/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="linkedin.png" alt="LinkedIn"></a>
