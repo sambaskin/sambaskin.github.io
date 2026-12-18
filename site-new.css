@@ -331,6 +331,7 @@ footer {
 .clip-stack { display: flex; flex-direction: column; gap: 56px; }
 .clip-stack .clip > h3 { margin-bottom: 12px; } /* clip title sits above its video */
 .clip-stack .entry-media { margin-top: 0; }
+.clip-stack .short-title { font-weight: 400; }
 /* Phones: vertical clips stack one per row */
 @media (max-width: 700px) {
 	.home-header { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -341,7 +342,6 @@ footer {
 	.clip-stack .entry-media.shorts.compact { grid-template-columns: 1fr; gap: 28px; }
 	.clip-stack .entry-media.shorts.compact .short { width: 70%; }
 }
-.entry-media.compact { max-width: 640px; }
 .entry-media.compact > .short-title { margin-top: -6px; }
 .entry-media.shorts.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 

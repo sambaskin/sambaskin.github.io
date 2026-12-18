@@ -10,7 +10,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@1,700&family=Montserrat:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="site-new.css?v=29">
+	<link rel="stylesheet" href="site-new.css?v=32">
 
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTYRJQTJ4G"></script>
@@ -47,7 +47,8 @@
 			box-shadow: inset 0 0 0 1.5px #f1f1f1;
 			transition: transform 0.3s ease, box-shadow 0.3s ease;
 		}
-		.tile-img img {
+		.tile-img img,
+		.tile-img video {
 			position: absolute;
 			inset: 0;
 			width: 100%;
@@ -202,7 +203,7 @@
 		</a>
 
 		<a class="tile" href="work/city-animations.html">
-			<div class="tile-img"><img src="portfolioPics/frontPage/static/subway.gif" data-hover alt=""></div>
+			<div class="tile-img"><img src="portfolioPics/frontPage/static/subway.gif" data-hover-video="portfolioPics/frontPage/animated/subway.mp4" alt=""></div>
 			<span class="tile-title">Personal Work</span>
 			<span class="tile-sub">Composite animations and VFX</span>
 		</a>
@@ -240,6 +241,30 @@
 		var animatedSrc = img.getAttribute('data-hover') || staticSrc.replace('/static/', '/animated/');
 		tile.addEventListener('mouseenter', function () { img.src = animatedSrc; });
 		tile.addEventListener('mouseleave', function () { img.src = staticSrc; });
+	});
+
+	// Hover: play a small MP4 over the still (much lighter than a GIF). Loaded after the page so it is ready on hover
+	window.addEventListener('load', function () {
+		document.querySelectorAll('.tile img[data-hover-video]').forEach(function (img) {
+			var tile = img.closest('.tile');
+			var video = document.createElement('video');
+			video.muted = true;
+			video.loop = true;
+			video.playsInline = true;
+			video.preload = 'auto';
+			video.style.visibility = 'hidden';
+			video.src = img.getAttribute('data-hover-video');
+			img.after(video);
+			var hovering = false;
+			video.addEventListener('playing', function () { if (hovering) video.style.visibility = 'visible'; });
+			tile.addEventListener('mouseenter', function () { hovering = true; video.play().catch(function () {}); });
+			tile.addEventListener('mouseleave', function () {
+				hovering = false;
+				video.style.visibility = 'hidden';
+				video.pause();
+				video.currentTime = 0;
+			});
+		});
 	});
 </script>
 
